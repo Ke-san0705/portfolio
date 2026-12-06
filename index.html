@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガクシル｜AIで作る高専生 — 作品一覧</title>
+<meta name="description" content="AIを相棒にアプリとゲームを作る高専生、ガクシルの作品置き場。計算無双、今日の路線図、アサエール、TaskMate、AI Dev Orchestrator。">
+<meta property="og:title" content="ガクシル｜AIで作る高専生">
+<meta property="og:description" content="AIを相棒にアプリとゲームを作る高専生。作る過程を毎日投稿してます。0→1は自分。1→100はAIと。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ke-san0705.github.io/portfolio/">
+<style>
+  :root{
+    --ink:#1c1a17;
+    --sub:#5c564d;
+    --paper:#faf8f4;
+    --rule:#e3ded4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- header ---------- */
+  header{padding:72px 0 8px;}
+  .name{
+    font-size:clamp(44px,11vw,76px);
+    font-weight:800;
+    letter-spacing:.04em;
+    line-height:1.15;
+  }
+  .name .accent{color:#d9541e;}
+  .tagline{
+    margin-top:10px;
+    font-size:clamp(17px,4.4vw,21px);
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--sub);
+  }
+  .intro{margin-top:36px;font-size:18px;line-height:2.1;}
+  .intro strong{font-weight:800;}
+  nav.links{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px 28px;}
+  nav.links a{
+    display:inline-flex;align-items:center;min-height:44px;
+    color:var(--ink);font-weight:700;text-decoration:none;
+    border-bottom:2px solid var(--ink);
+  }
+  nav.links a:hover{color:#d9541e;border-bottom-color:#d9541e;}
+
+  /* ---------- works ---------- */
+  main{padding-bottom:24px;}
+  .works-head{
+    margin-top:76px;
+    font-size:14px;font-weight:700;letter-spacing:.3em;color:var(--sub);
+  }
+  .work{padding:52px 0 46px;border-bottom:1px solid var(--rule);}
+  .work:last-child{border-bottom:none;}
+  .work .no{
+    font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--sub);
+  }
+  .work h2{
+    margin-top:6px;
+    font-size:clamp(30px,7.4vw,42px);
+    font-weight:800;line-height:1.3;letter-spacing:.02em;
+  }
+  .work .visual{
+    margin:26px 0 24px;
+    padding:30px 26px;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .work .desc{font-size:17px;line-height:1.9;}
+  .work .status{margin-top:14px;font-size:15px;color:var(--sub);}
+  .work .status b{color:var(--ink);font-weight:700;}
+  .work .go{
+    display:inline-flex;align-items:center;min-height:44px;
+    margin-top:14px;
+    font-weight:800;text-decoration:none;
+  }
+  .work .go:hover{text-decoration:underline;}
+
+  /* per-work visuals */
+  .v-calc{background:#0d2f3f;color:#aee7ff;}
+  .v-calc .big{font-size:clamp(38px,10vw,58px);font-weight:800;letter-spacing:.03em;line-height:1.25;}
+  .v-calc .small{margin-top:8px;font-size:15px;color:#6fc3e7;letter-spacing:.18em;font-weight:700;}
+  .v-route{background:#f0f6e6;}
+  .v-asayell{background:#fdf0e2;color:#8a4b16;}
+  .v-asayell .big{font-size:clamp(26px,6.6vw,36px);font-weight:800;line-height:1.5;}
+  .v-asayell .small{margin-top:8px;font-size:15px;color:#b97c3f;font-weight:700;letter-spacing:.1em;}
+  .v-taskmate{background:#e8f3ec;color:#17573a;}
+  .v-taskmate .big{font-size:clamp(24px,6.2vw,34px);font-weight:800;line-height:1.6;}
+  .v-taskmate .small{margin-top:8px;font-size:15px;color:#4d8a6b;font-weight:700;letter-spacing:.1em;}
+  .v-orche{background:#eceae6;color:#33302b;}
+  .v-orche .big{font-size:clamp(24px,6.2vw,34px);font-weight:800;line-height:1.6;}
+  .v-orche .small{margin-top:8px;font-size:15px;color:#7a756c;font-weight:700;letter-spacing:.1em;}
+
+  .c-calc{color:#00719e;}
+  .c-route{color:#4a7a1f;}
+  .c-asayell{color:#c05a17;}
+  .c-taskmate{color:#1d7a4c;}
+  .c-orche{color:#4a463f;}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:56px;padding:36px 0 56px;
+    border-top:1px solid var(--rule);
+    font-size:15px;color:var(--sub);
+  }
+  footer .flinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px;}
+  footer a{
+    display:inline-flex;align-items:center;min-height:44px;
+    color:var(--ink);font-weight:700;text-decoration:none;
+  }
+  footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1 class="name">ガクシル<span class="accent">.</span></h1>
+    <p class="tagline">AIで作る高専生</p>
+    <p class="intro">
+      AIを相棒にアプリとゲームを作る高専生。<br>
+      作る過程を毎日投稿してます。<br>
+      <strong>0→1は自分。1→100はAIと。</strong>
+    </p>
+    <nav class="links">
+      <a href="https://x.com/gakushiru" target="_blank" rel="noopener">X（@gakushiru）</a>
+      <a href="https://note.com/gakushiru_2026" target="_blank" rel="noopener">note</a>
+      <a href="https://github.com/Ke-san0705" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="works-head">WORKS — 作品一覧</p>
+
+    <!-- 計算無双 -->
+    <section class="work">
+      <p class="no">01 / GAME</p>
+      <h2>計算無双</h2>
+      <div class="visual v-calc">
+        <p class="big">12 × 8 = ?</p>
+        <p class="small">30秒 ・ 60秒 ・ 120秒 — 解き続けろ</p>
+      </div>
+      <p class="desc">制限時間で計算を解き続けるゲーム。計算道場、モンスターをなぎ倒すスマッシュ、一瞬の判断で斬る刹那、毎日同じ問題で競うスコアアタック。全国ランキングつき。</p>
+      <p class="status">状態：<b>公開中</b></p>
+      <a class="go c-calc" href="https://ke-san0705.github.io/Ke-sangame/" target="_blank" rel="noopener">遊ぶ →</a>
+    </section>
+
+    <!-- 今日の路線図 -->
+    <section class="work">
+      <p class="no">02 / GAME</p>
+      <h2>今日の路線図</h2>
+      <div class="visual v-route">
+        <svg viewBox="0 0 640 190" width="100%" height="auto" role="img" aria-label="路線図のイメージ">
+          <line x1="40" y1="140" x2="250" y2="60" stroke="#80C241" stroke-width="7" stroke-linecap="round"/>
+          <line x1="250" y1="60" x2="470" y2="60" stroke="#80C241" stroke-width="7" stroke-linecap="round"/>
+          <line x1="470" y1="60" x2="600" y2="140" stroke="#80C241" stroke-width="7" stroke-linecap="round"/>
+          <line x1="140" y1="150" x2="330" y2="150" stroke="#F15A22" stroke-width="7" stroke-linecap="round"/>
+          <line x1="330" y1="150" x2="330" y2="60" stroke="#F15A22" stroke-width="7" stroke-linecap="round"/>
+          <g fill="#faf8f4" stroke="#333" stroke-width="3">
+            <circle cx="40" cy="140" r="11"/><circle cx="250" cy="60" r="11"/>
+            <circle cx="470" cy="60" r="11"/><circle cx="600" cy="140" r="11"/>
+            <circle cx="140" cy="150" r="11"/><circle cx="330" cy="150" r="11"/>
+            <circle cx="330" cy="60" r="13"/>
+          </g>
+        </svg>
+      </div>
+      <p class="desc">毎日お題が変わる路線パズル。駅と駅のあいだに線を引いて、乗客を目的地まで運ぶ。今日の路線は、全員おなじ。</p>
+      <p class="status">状態：<b>公開中</b></p>
+      <a class="go c-route" href="https://ke-san0705.github.io/TodayRouteMap/" target="_blank" rel="noopener">遊ぶ →</a>
+    </section>
+
+    <!-- アサエール -->
+    <section class="work">
+      <p class="no">03 / APP</p>
+      <h2>アサエール</h2>
+      <div class="visual v-asayell">
+        <p class="big">「明日の朝、応援が届く。」</p>
+        <p class="small">ASAYELL — あさ ＋ エール</p>
+      </div>
+      <p class="desc">夢や目標を登録してリンクを共有すると、仲間からの応援メッセージが翌朝まとめて届くアプリ。Startup Weekend 富士 4th でジャッジ優勝。</p>
+      <p class="status">状態：<b>公開中</b></p>
+      <a class="go c-asayell" href="https://ke-san0705.github.io/Asayell/" target="_blank" rel="noopener">開く →</a>
+    </section>
+
+    <!-- TaskMate -->
+    <section class="work">
+      <p class="no">04 / APP</p>
+      <h2>TaskMate</h2>
+      <div class="visual v-taskmate">
+        <p class="big">やることを終わらせるまで、<br>誘惑アプリは開けない。</p>
+        <p class="small">TASKMATE — タスク管理 × アプリ制限</p>
+      </div>
+      <p class="desc">タスク管理に「誘惑アプリの制限」を組み合わせた、行動と継続を支援するアプリ。集中モード、連続記録（streak）、ウィジェットつき。</p>
+      <p class="status">状態：<b>Google Play クローズドテスト中</b>（テスター募集中）</p>
+      <a class="go c-taskmate" href="https://docs.google.com/forms/d/e/1FAIpQLSdA7kQqb_Ix7-VkzU3juB1GzOD_4-EFO48AxuhWD8QXanyQTA/viewform" target="_blank" rel="noopener">テスター参加フォーム →</a>
+    </section>
+
+    <!-- AI Dev Orchestrator -->
+    <section class="work">
+      <p class="no">05 / SYSTEM</p>
+      <h2>AI Dev Orchestrator</h2>
+      <div class="visual v-orche">
+        <p class="big">AI同士が討論して、<br>設計から実装まで進める。</p>
+        <p class="small">AI DEV ORCHESTRATOR — 自律開発チーム</p>
+      </div>
+      <p class="desc">複数のAIが自由に討論し、設計・実装・テスト・レビューまでを進める自律開発チームの仕組み。上のゲームやアプリも、この体制で作っている。</p>
+      <p class="status">状態：<b>開発中</b></p>
+      <a class="go c-orche" href="https://note.com/gakushiru_2026" target="_blank" rel="noopener">noteで開発記録を読む →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="flinks">
+      <a href="https://x.com/gakushiru" target="_blank" rel="noopener">X</a>
+      <a href="https://note.com/gakushiru_2026" target="_blank" rel="noopener">note</a>
+      <a href="https://github.com/Ke-san0705" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>© 2026 ガクシル（片山謙信）</p>
+  </footer>
+
+</div>
+</body>
+</html>
